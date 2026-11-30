@@ -1,3 +1,10 @@
+# ==============================================================================
+# Script: 5_module_PPI_STRING.R
+# Description: STRING PPI enrichment for all modules with panel-corrected background (Fig S4)
+# Input: WGCNA geneInfo.txt files, data/matrix/*_joint.txt (for background proteins)
+# Output: supplementary_analysis/output/5_PPI_STRING/fig5_PPI_summary.pdf, fig5_PPI_enrichment_table.txt
+# ==============================================================================
+
 rm(list = ls())
 
 library(httr)
@@ -9,9 +16,9 @@ library(patchwork)
 # PATHS
 # ==============================================================================
 
-base_path <- "~/Documents/projects/ISF/ISF_fede"
-wgcna_base <- file.path(base_path, "code", "WGCNA", "code", "project", "ISF", "dataset")
-out_dir <- file.path(base_path, "code", "supplementary_analysis", "output", "5_PPI_STRING")
+base_dir <- "~/Documents/projects/ISF/ISF_fede"
+wgcna_base <- file.path(base_dir, "code", "WGCNA", "code", "project", "ISF", "dataset")
+out_dir <- file.path(base_dir, "code", "supplementary_analysis", "output", "5_PPI_STRING")
 dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
 
 datasets <- c("IF", "SERUM")
@@ -32,7 +39,7 @@ load_module_data <- function(dataset) {
                           row.names = 1, check.names = FALSE, quote = "\"")
 
   # Background: all proteins in the panel
-  mat_file <- file.path(base_path, "data", "matrix",
+  mat_file <- file.path(base_dir, "data", "matrix",
                         paste0(dataset, "_joint.txt"))
   background <- rownames(read.table(mat_file, header = TRUE, sep = "\t",
                                      row.names = 1, check.names = FALSE,
@@ -279,7 +286,7 @@ cat("\nFigure saved to:", file.path(out_dir, "fig5_PPI_summary.pdf"), "\n")
 # 7. SESSION INFO
 # ==============================================================================
 
-sink(file.path(base_path, "code", "supplementary_analysis", "output", "session_info", "session_info_5_PPI.txt"))
+sink(file.path(base_dir, "code", "supplementary_analysis", "output", "session_info", "session_info_5_PPI.txt"))
 cat("ISF project — STRING PPI enrichment with panel background\n")
 cat("Generated:", format(Sys.time(), "%Y-%m-%d %H:%M:%S"), "\n")
 cat("STRING API version:", STRING_VERSION, "\n")

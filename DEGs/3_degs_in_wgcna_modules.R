@@ -1,3 +1,10 @@
+# ==============================================================================
+# Script: 3_degs_in_wgcna_modules.R
+# Description: Maps differentially abundant proteins to WGCNA modules
+# Input: code/DEGs/res/{IF,SERUM}/DEG.txt, WGCNA geneInfo.txt files
+# Output: code/DEGs/common/all_DEGs_{IF,SERUM}_wgcna_modules.txt, barplots, lollipop plots
+# ==============================================================================
+
 rm(list = ls())
 options(stringsAsFactors = FALSE)
 
@@ -6,12 +13,12 @@ library(ggplot2)
 # ==========================================
 # PATHS
 # ==========================================
-path      <- "~/Documents/projects/ISF/ISF_fede"
-dirRes    <- file.path(path, "code", "DEGs", "res")
-dirCommon <- file.path(path, "code", "DEGs", "common")
+base_dir  <- "~/Documents/projects/ISF/ISF_fede"
+dirRes    <- file.path(base_dir, "code", "DEGs", "res")
+dirCommon <- file.path(base_dir, "code", "DEGs", "common")
 dirOut    <- dirCommon
 
-wgcna_base <- file.path(path, "code", "WGCNA", "code", "project", "ISF", "dataset")
+wgcna_base <- file.path(base_dir, "code", "WGCNA", "code", "project", "ISF", "dataset")
 
 path_geneInfo_IF    <- file.path(wgcna_base, "IF",    "Results", "txtFile", "geneInfo.txt")
 path_geneInfo_SERUM <- file.path(wgcna_base, "SERUM", "Results", "txtFile", "geneInfo.txt")

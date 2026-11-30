@@ -1,9 +1,18 @@
+# ==============================================================================
+# Script: 1_get_sample_lists.R
+# Description: Extracts sample ID lists from clinical Excel file
+# Input: data/samples_info.xlsx, data/matrix/*.txt
+# Output: data/list/*.txt (sample ID lists per fluid and group)
+# ==============================================================================
+
 rm(list = ls())
 
 library(tidyverse)
 library(xlsx)
 
-sample_map_raw <- read.xlsx("~/Documents/collaborations/ISF/ISF_fede/data/samples_info.xlsx", 
+base_dir <- "~/Documents/projects/ISF/ISF_fede"
+
+sample_map_raw <- read.xlsx(file.path(base_dir, "data/samples_info.xlsx"),
                             sheetIndex = 1)
 
 colnames(sample_map_raw) <- c("ctrl_serum", "ctrl_if", "subject", "t2b_serum", "t2b_if", "subject")
@@ -47,13 +56,13 @@ serum_t2d_list <- sample_map_raw %>%
 all_lists <- list(IF_ctrl_list, IF_t2d_list, serum_ctrl_list, serum_t2d_list)
 
 files <- list.files(
-  "~/Documents/collaborations/ISF/ISF_fede/data/matrix",
+  file.path(base_dir, "data/matrix"),
   full.names = TRUE,
   pattern = "\\.txt$"
 )
 
 filtered_lists <- list()
-dirRes <-  "~/Documents/collaborations/ISF/ISF_fede/data/list/"
+dirRes <- file.path(base_dir, "data/list/")
 
 for (f in files) {
   

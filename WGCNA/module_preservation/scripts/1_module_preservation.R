@@ -1,3 +1,10 @@
+# ==============================================================================
+# Script: 1_module_preservation.R
+# Description: Evaluates cross-fluid module preservation using WGCNA modulePreservation
+# Input: WGCNA/code/project/ISF/dataset/{IF,SERUM}/Results/RData/*.RData
+# Output: WGCNA/res/module_preservation/modulePreservation.RData, preservation tables and plots
+# ==============================================================================
+
 rm(list = ls())
 options(stringsAsFactors = FALSE)
 
@@ -10,15 +17,15 @@ enableWGCNAThreads()
 # ─────────────────────────────────────────────────────────────────────────────
 # Paths
 # ─────────────────────────────────────────────────────────────────────────────
-base_path  <- "~/Documents/projects/ISF/ISF_fede"
-wgcna_base <- file.path(base_path, "code", "WGCNA", "code", "project", "ISF", "dataset")
+base_dir   <- "~/Documents/projects/ISF/ISF_fede"
+wgcna_base <- file.path(base_dir, "code", "WGCNA", "code", "project", "ISF", "dataset")
 
 path_net_IF   <- file.path(wgcna_base, "IF",    "Results", "RData", "networkConstruction.RData")
 path_net_SE   <- file.path(wgcna_base, "SERUM", "Results", "RData", "networkConstruction.RData")
 path_data_IF  <- file.path(wgcna_base, "IF",    "Results", "RData", "dataInput.RData")
 path_data_SE  <- file.path(wgcna_base, "SERUM", "Results", "RData", "dataInput.RData")
 
-out_dir <- file.path(base_path, "code", "WGCNA", "res", "module_preservation")
+out_dir <- file.path(base_dir, "code", "WGCNA", "res", "module_preservation")
 if (!dir.exists(out_dir)) dir.create(out_dir, recursive = TRUE)
 
 # ─────────────────────────────────────────────────────────────────────────────

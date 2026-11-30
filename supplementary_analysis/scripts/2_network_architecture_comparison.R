@@ -1,3 +1,10 @@
+# ==============================================================================
+# Script: 2_network_architecture_comparison.R
+# Description: Generates kME distributions and DEG-module allocation (Fig S2A,B)
+# Input: WGCNA geneInfo.txt files, code/DEGs/res/{IF,SERUM}/DEG_res/DEG.txt
+# Output: supplementary_analysis/output/2_network_architecture/*.pdf
+# ==============================================================================
+
 rm(list = ls())
 options(stringsAsFactors = FALSE)
 
@@ -8,11 +15,11 @@ library(patchwork)
 # ==========================================
 # PATHS
 # ==========================================
-path    <- "~/Documents/projects/ISF/ISF_fede"
-dirOut  <- file.path(path, "code", "supplementary_analysis", "output", "2_network_architecture")
+base_dir <- "~/Documents/projects/ISF/ISF_fede"
+dirOut  <- file.path(base_dir, "code", "supplementary_analysis", "output", "2_network_architecture")
 dir.create(dirOut, recursive = TRUE, showWarnings = FALSE)
-wgcna   <- file.path(path, "code", "WGCNA", "code", "project", "ISF", "dataset")
-deg_dir <- file.path(path, "code", "DEGs", "res")
+wgcna   <- file.path(base_dir, "code", "WGCNA", "code", "project", "ISF", "dataset")
+deg_dir <- file.path(base_dir, "code", "DEGs", "res")
 
 module_colors <- c(
   turquoise = "turquoise3", blue = "royalblue", brown = "saddlebrown",
@@ -211,7 +218,7 @@ for (fl in c("IF","SERUM")) {
 
 # ── Session info ────────────────────────────────────────────────────────────
 local({
-  out <- file.path(path, "code", "supplementary_analysis", "output", "session_info", "session_info_5_architecture.txt")
+  out <- file.path(base_dir, "code", "supplementary_analysis", "output", "session_info", "session_info_5_architecture.txt")
   sink(out)
   cat("Script : 5_network_architecture_comparison.R\n")
   cat("Run    :", format(Sys.time(), "%Y-%m-%d %H:%M:%S"), "\n\n")

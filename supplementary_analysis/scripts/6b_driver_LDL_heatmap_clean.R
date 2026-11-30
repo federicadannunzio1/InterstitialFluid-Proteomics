@@ -1,3 +1,10 @@
+# ==============================================================================
+# Script: 6b_driver_LDL_heatmap_clean.R
+# Description: Clean version of driver-LDL correlation heatmap (Fig S5)
+# Input: data/matrix/*_joint.txt, data/traits/Traits_*.txt
+# Output: supplementary_analysis/output/6_driver_LDL_full_correlation/fig6d_driver_LDL_heatmap_clean.pdf
+# ==============================================================================
+
 rm(list = ls())
 options(stringsAsFactors = FALSE)
 
@@ -8,22 +15,22 @@ library(RColorBrewer)
 # ==========================================
 # PATHS
 # ==========================================
-base   <- "~/Documents/projects/ISF/ISF_fede"
-dirOut <- file.path(base, "code", "supplementary_analysis", "output", "6_driver_LDL_full_correlation")
+base_dir <- "~/Documents/projects/ISF/ISF_fede"
+dirOut <- file.path(base_dir, "code", "supplementary_analysis", "output", "6_driver_LDL_full_correlation")
 dir.create(dirOut, recursive = TRUE, showWarnings = FALSE)
 
 # ==========================================
 # LOAD DATA
 # ==========================================
-mat_IF <- read.delim(file.path(base, "data/matrix/IF_joint.txt"),
+mat_IF <- read.delim(file.path(base_dir,"data/matrix/IF_joint.txt"),
                      check.names = FALSE, row.names = 1)
-tr_IF  <- read.delim(file.path(base, "data/traits/Traits_IF.txt"),
+tr_IF  <- read.delim(file.path(base_dir,"data/traits/Traits_IF.txt"),
                      check.names = FALSE, row.names = 1,
                      na.strings = c("NA", " ", "", "n/a", "N/A"))
 
-mat_SE <- read.delim(file.path(base, "data/matrix/SERUM_joint.txt"),
+mat_SE <- read.delim(file.path(base_dir,"data/matrix/SERUM_joint.txt"),
                      check.names = FALSE, row.names = 1)
-tr_SE  <- read.delim(file.path(base, "data/traits/Traits_SERUM.txt"),
+tr_SE  <- read.delim(file.path(base_dir,"data/traits/Traits_SERUM.txt"),
                      check.names = FALSE, row.names = 1,
                      na.strings = c("NA", " ", "", "n/a", "N/A"))
 

@@ -1,3 +1,10 @@
+# ==============================================================================
+# Script: 7_driver_interaction_tests.R
+# Description: Group x protein interaction tests and Steiger Z-test for fluid comparison (Fig S6, Table S7)
+# Input: data/matrix/*_joint.txt, data/traits/Traits_*.txt, data/samples_info_and_all_traits/*.xlsx
+# Output: supplementary_analysis/output/7_driver_interaction_tests/fig7_interaction_tests.pdf, result tables
+# ==============================================================================
+
 rm(list = ls())
 options(stringsAsFactors = FALSE)
 
@@ -8,22 +15,22 @@ library(patchwork)
 # ==============================================================================
 # PATHS
 # ==============================================================================
-base   <- "~/Documents/projects/ISF/ISF_fede"
-dirOut <- file.path(base, "code", "supplementary_analysis", "output",
+base_dir <- "~/Documents/projects/ISF/ISF_fede"
+dirOut <- file.path(base_dir, "code", "supplementary_analysis", "output",
                     "7_driver_interaction_tests")
 dir.create(dirOut, recursive = TRUE, showWarnings = FALSE)
 
 # ==============================================================================
 # LOAD DATA
 # ==============================================================================
-mat_IF <- read.delim(file.path(base, "data/matrix/IF_joint.txt"),
+mat_IF <- read.delim(file.path(base_dir,"data/matrix/IF_joint.txt"),
                      check.names = FALSE, row.names = 1)
-mat_SE <- read.delim(file.path(base, "data/matrix/SERUM_joint.txt"),
+mat_SE <- read.delim(file.path(base_dir,"data/matrix/SERUM_joint.txt"),
                      check.names = FALSE, row.names = 1)
-tr_IF  <- read.delim(file.path(base, "data/traits/Traits_IF.txt"),
+tr_IF  <- read.delim(file.path(base_dir,"data/traits/Traits_IF.txt"),
                      check.names = FALSE, row.names = 1,
                      na.strings = c("NA", " ", "", "n/a", "N/A"))
-tr_SE  <- read.delim(file.path(base, "data/traits/Traits_SERUM.txt"),
+tr_SE  <- read.delim(file.path(base_dir,"data/traits/Traits_SERUM.txt"),
                      check.names = FALSE, row.names = 1,
                      na.strings = c("NA", " ", "", "n/a", "N/A"))
 
@@ -40,7 +47,7 @@ trait_labels <- c("IFLDL chol (mmol/L)" = "IF LDL cholesterol",
 # has IF sample and Serum sample. We match by position in the Härdfeldt file.
 
 library(readxl)
-hard_file <- file.path(base, "data/samples_info_and_all_traits",
+hard_file <- file.path(base_dir,"data/samples_info_and_all_traits",
                        "InterstitialFluid_olink dataset_ Härdfeldt.xlsx")
 hard <- read_excel(hard_file, sheet = "Expanded_Dataset ")
 
@@ -337,7 +344,7 @@ cat("Saved: fig7_interaction_tests.pdf\n")
 # ==============================================================================
 # SESSION INFO
 # ==============================================================================
-sink(file.path(base, "code", "supplementary_analysis", "output",
+sink(file.path(base_dir,"code", "supplementary_analysis", "output",
                "session_info", "session_info_7_interaction.txt"))
 cat("ISF project — Driver protein interaction tests\n")
 cat("Generated:", format(Sys.time(), "%Y-%m-%d %H:%M:%S"), "\n\n")

@@ -1,3 +1,10 @@
+# ==============================================================================
+# Script: fig1_volcano.R
+# Description: Generates Figure 1: volcano plots of T2D-control differences
+# Input: data/matrix/*_joint.txt, data/list/*_list_*.txt
+# Output: paper_figures/output/fig1_volcano.pdf
+# ==============================================================================
+
 rm(list = ls())
 options(stringsAsFactors = FALSE)
 
@@ -8,11 +15,11 @@ library(patchwork)
 # ==========================================
 # PATHS
 # ==========================================
-base   <- "~/Documents/projects/ISF/ISF_fede"
-dirOut <- file.path(base, "code", "paper_figures", "output")
+base_dir <- "~/Documents/projects/ISF/ISF_fede"
+dirOut <- file.path(base_dir, "code", "paper_figures", "output")
 
-path_matrix <- file.path(base, "data", "matrix")
-path_list   <- file.path(base, "data", "list")
+path_matrix <- file.path(base_dir, "data", "matrix")
+path_list   <- file.path(base_dir, "data", "list")
 
 # ==========================================
 # COLOURS

@@ -1,3 +1,10 @@
+# ==============================================================================
+# Script: 6a_driver_LDL_full_correlation.R
+# Description: Full cross-fluid driver-LDL correlation heatmap and scatterplots (Fig S5)
+# Input: data/matrix/*_joint.txt, data/traits/Traits_*.txt
+# Output: supplementary_analysis/output/6_driver_LDL_full_correlation/fig6a_driver_LDL_heatmap.pdf, scatter plots
+# ==============================================================================
+
 rm(list = ls())
 options(stringsAsFactors = FALSE)
 
@@ -10,25 +17,25 @@ library(RColorBrewer)
 # ==========================================
 # PATHS
 # ==========================================
-base   <- "~/Documents/projects/ISF/ISF_fede"
-dirOut <- file.path(base, "code", "supplementary_analysis", "output", "6_driver_LDL_full_correlation")
+base_dir <- "~/Documents/projects/ISF/ISF_fede"
+dirOut <- file.path(base_dir, "code", "supplementary_analysis", "output", "6_driver_LDL_full_correlation")
 dir.create(dirOut, recursive = TRUE, showWarnings = FALSE)
 
 # ==========================================
 # LOAD DATA — IF
 # ==========================================
-mat_IF <- read.delim(file.path(base, "data/matrix/IF_joint.txt"),
+mat_IF <- read.delim(file.path(base_dir,"data/matrix/IF_joint.txt"),
                      check.names = FALSE, row.names = 1)
-tr_IF  <- read.delim(file.path(base, "data/traits/Traits_IF.txt"),
+tr_IF  <- read.delim(file.path(base_dir,"data/traits/Traits_IF.txt"),
                      check.names = FALSE, row.names = 1,
                      na.strings = c("NA", " ", "", "n/a", "N/A"))
 
 # ==========================================
 # LOAD DATA — SERUM
 # ==========================================
-mat_SE <- read.delim(file.path(base, "data/matrix/SERUM_joint.txt"),
+mat_SE <- read.delim(file.path(base_dir,"data/matrix/SERUM_joint.txt"),
                      check.names = FALSE, row.names = 1)
-tr_SE  <- read.delim(file.path(base, "data/traits/Traits_SERUM.txt"),
+tr_SE  <- read.delim(file.path(base_dir,"data/traits/Traits_SERUM.txt"),
                      check.names = FALSE, row.names = 1,
                      na.strings = c("NA", " ", "", "n/a", "N/A"))
 
@@ -375,7 +382,7 @@ cat("Done. All output in:", dirOut, "\n")
 
 # ── Session info ──────────────────────────────────────────────────────────
 local({
-  out <- file.path(base, "code", "supplementary_analysis", "output", "session_info", "session_info_6_driver_LDL_full.txt")
+  out <- file.path(base_dir,"code", "supplementary_analysis", "output", "session_info", "session_info_6_driver_LDL_full.txt")
   sink(out)
   cat("Script : 10_driver_LDL_full_correlation.R\n")
   cat("Run    :", format(Sys.time(), "%Y-%m-%d %H:%M:%S"), "\n\n")

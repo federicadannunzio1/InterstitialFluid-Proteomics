@@ -1,3 +1,10 @@
+# ==============================================================================
+# Script: 1_compute_degs.R
+# Description: Computes differentially abundant proteins (T2D vs Control) in IF and serum using Welch t-tests with BH correction
+# Input: data/matrix/*_joint.txt, data/list/*_list_*.txt
+# Output: code/DEGs/res/{IF,SERUM}/DEG.txt, volcano plots, heatmap
+# ==============================================================================
+
 rm(list = ls())
 options(stringsAsFactors = FALSE)
 
@@ -8,10 +15,10 @@ library(ggrepel)
 # ==========================================
 # PATHS
 # ==========================================
-path        <- "~/Documents/projects/ISF/ISF_fede"
-path_matrix <- file.path(path, "data", "matrix")
-path_list   <- file.path(path, "data", "list")
-dirRes      <- file.path(path, "code", "DEGs", "res")
+base_dir    <- "~/Documents/projects/ISF/ISF_fede"
+path_matrix <- file.path(base_dir, "data", "matrix")
+path_list   <- file.path(base_dir, "data", "list")
+dirRes      <- file.path(base_dir, "code", "DEGs", "res")
 
 # ==========================================
 # PARAMETERS

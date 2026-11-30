@@ -1,8 +1,16 @@
+# ==============================================================================
+# Script: 4_figure_preservation_statistics_PPT.R
+# Description: Generates preservation statistics figure for presentation
+# Input: Simulated data illustrating WGCNA preservation statistics
+# Output: WGCNA/res/figures/module_preservation_statistics_PPT.pdf
+# ==============================================================================
+
 rm(list = ls())
 library(ggplot2)
 library(patchwork)
 
-out_dir <- "~/Documents/projects/ISF/ISF_fede/code/WGCNA/res/figures"
+base_dir <- "~/Documents/projects/ISF/ISF_fede"
+out_dir <- file.path(base_dir, "code/WGCNA/res/figures")
 if (!dir.exists(out_dir)) dir.create(out_dir, recursive = TRUE)
 
 set.seed(42)

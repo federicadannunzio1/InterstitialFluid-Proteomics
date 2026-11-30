@@ -1,3 +1,10 @@
+# ==============================================================================
+# Script: 3_cross_fluid_trait_correlations.R
+# Description: Generates extended cross-fluid clinical-trait correlation heatmaps (Fig S1)
+# Input: data/matrix/*_joint.txt, data/traits/Traits_*.txt, code/DEGs/res/{IF,SERUM}/DEG_res/DEG.txt
+# Output: supplementary_analysis/output/3_cross_fluid_correlations/fig3_cross_fluid_trait_cor_*.pdf
+# ==============================================================================
+
 rm(list = ls())
 options(stringsAsFactors = FALSE)
 
@@ -9,20 +16,20 @@ library(RColorBrewer)
 # ==========================================
 # PATHS
 # ==========================================
-base    <- "~/Documents/projects/ISF/ISF_fede"
-dirOut  <- file.path(base, "code", "supplementary_analysis", "output", "3_cross_fluid_correlations")
+base_dir <- "~/Documents/projects/ISF/ISF_fede"
+dirOut  <- file.path(base_dir, "code", "supplementary_analysis", "output", "3_cross_fluid_correlations")
 dir.create(dirOut, recursive = TRUE, showWarnings = FALSE)
-deg_dir <- file.path(base, "code", "DEGs", "res")
+deg_dir <- file.path(base_dir, "code", "DEGs", "res")
 
-mat_IF <- read.delim(file.path(base, "data/matrix/IF_joint.txt"),
+mat_IF <- read.delim(file.path(base_dir, "data/matrix/IF_joint.txt"),
                      check.names = FALSE, row.names = 1)
-mat_SE <- read.delim(file.path(base, "data/matrix/SERUM_joint.txt"),
+mat_SE <- read.delim(file.path(base_dir, "data/matrix/SERUM_joint.txt"),
                      check.names = FALSE, row.names = 1)
 
-tr_IF <- read.delim(file.path(base, "data/traits/Traits_IF.txt"),
+tr_IF <- read.delim(file.path(base_dir, "data/traits/Traits_IF.txt"),
                     check.names = FALSE, row.names = 1,
                     na.strings = c("NA", " ", "", "n/a", "N/A"))
-tr_SE <- read.delim(file.path(base, "data/traits/Traits_SERUM.txt"),
+tr_SE <- read.delim(file.path(base_dir, "data/traits/Traits_SERUM.txt"),
                     check.names = FALSE, row.names = 1,
                     na.strings = c("NA", " ", "", "n/a", "N/A"))
 
@@ -57,16 +64,16 @@ tr_IF <- clean_traits(tr_IF)
 tr_SE <- clean_traits(tr_SE)
 
 # T2D status for sample splitting
-t2d_IF <- read.delim(file.path(base, "data/traits/Traits_IF.txt"),
+t2d_IF <- read.delim(file.path(base_dir, "data/traits/Traits_IF.txt"),
                      check.names = FALSE, row.names = 1,
                      na.strings = c("NA", " ", "", "n/a", "N/A"))$T2D
-names(t2d_IF) <- rownames(read.delim(file.path(base, "data/traits/Traits_IF.txt"),
+names(t2d_IF) <- rownames(read.delim(file.path(base_dir, "data/traits/Traits_IF.txt"),
                                      check.names = FALSE, row.names = 1))
 
-t2d_SE <- read.delim(file.path(base, "data/traits/Traits_SERUM.txt"),
+t2d_SE <- read.delim(file.path(base_dir, "data/traits/Traits_SERUM.txt"),
                      check.names = FALSE, row.names = 1,
                      na.strings = c("NA", " ", "", "n/a", "N/A"))$T2D
-names(t2d_SE) <- rownames(read.delim(file.path(base, "data/traits/Traits_SERUM.txt"),
+names(t2d_SE) <- rownames(read.delim(file.path(base_dir, "data/traits/Traits_SERUM.txt"),
                                      check.names = FALSE, row.names = 1))
 
 IF_cases    <- names(t2d_IF)[!is.na(t2d_IF) & t2d_IF == 1]
@@ -250,7 +257,7 @@ message("\nDone. Output in: ", dirOut)
 
 # ── Session info ────────────────────────────────────────────────────────────
 local({
-  out <- file.path(base, "code", "supplementary_analysis", "output", "session_info", "session_info_6_trait_cor.txt")
+  out <- file.path(base_dir, "code", "supplementary_analysis", "output", "session_info", "session_info_6_trait_cor.txt")
   sink(out)
   cat("Script : 6_cross_fluid_trait_correlations.R\n")
   cat("Run    :", format(Sys.time(), "%Y-%m-%d %H:%M:%S"), "\n\n")

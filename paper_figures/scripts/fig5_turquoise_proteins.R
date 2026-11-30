@@ -1,3 +1,10 @@
+# ==============================================================================
+# Script: fig5_turquoise_proteins.R
+# Description: Generates Figure 5: IF turquoise module protein details
+# Input: WGCNA geneInfo.txt, data/matrix/IF_joint.txt, data/traits/Traits_IF.txt, DEGs
+# Output: paper_figures/output/fig5a_MM_GS_scatter.pdf, fig5_turquoise_heatmap.pdf
+# ==============================================================================
+
 rm(list = ls())
 options(stringsAsFactors = FALSE)
 
@@ -11,14 +18,14 @@ library(dplyr)
 # ==========================================
 # PATHS
 # ==========================================
-base   <- "~/Documents/projects/ISF/ISF_fede"
-dirOut <- file.path(base, "code", "paper_figures", "output")
+base_dir <- "~/Documents/projects/ISF/ISF_fede"
+dirOut <- file.path(base_dir, "code", "paper_figures", "output")
 
 # ==========================================
 # LOAD WGCNA RESULTS
 # ==========================================
 gi <- read.table(
-  file.path(base, "code/WGCNA/code/project/ISF/dataset/IF/Results/txtFile/geneInfo.txt"),
+  file.path(base_dir, "code/WGCNA/code/project/ISF/dataset/IF/Results/txtFile/geneInfo.txt"),
   sep = "\t", header = TRUE, quote = "", check.names = FALSE, row.names = 1)
 rownames(gi) <- gsub('"', '', rownames(gi))
 
@@ -31,7 +38,7 @@ cat("Driver proteins:", paste(drivers, collapse = ", "), "\n")
 
 # DEGs in turquoise
 deg_IF   <- read.delim(
-  file.path(base, "code/DEGs/res/IF/DEG_res/DEG.txt"),
+  file.path(base_dir, "code/DEGs/res/IF/DEG_res/DEG.txt"),
   row.names = 1)
 degs_turq <- rownames(deg_IF)[rownames(deg_IF) %in% rownames(turq)]
 cat("DEGs in turquoise:", paste(degs_turq, collapse = ", "), "\n")
@@ -98,11 +105,11 @@ p_scatter <- ggplot(turq, aes(x = MM.turquoise, y = GS.T2D,
 # Proteins × samples, annotated by T2D status
 # ==========================================
 mat_IF <- read.delim(
-  file.path(base, "data/matrix/IF_joint.txt"),
+  file.path(base_dir, "data/matrix/IF_joint.txt"),
   check.names = FALSE, row.names = 1)
 
 tr_IF <- read.delim(
-  file.path(base, "data/traits/Traits_IF.txt"),
+  file.path(base_dir, "data/traits/Traits_IF.txt"),
   check.names = FALSE, row.names = 1,
   na.strings = c("NA", " ", "", "n/a", "N/A"))
 

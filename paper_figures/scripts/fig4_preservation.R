@@ -1,3 +1,10 @@
+# ==============================================================================
+# Script: fig4_preservation.R
+# Description: Generates Figure 4: cross-fluid module preservation
+# Input: WGCNA/module_preservation/res/module_preservation_plots/preservation_IF_ref.txt
+# Output: paper_figures/output/fig4_preservation.pdf
+# ==============================================================================
+
 rm(list = ls())
 options(stringsAsFactors = FALSE)
 
@@ -7,10 +14,10 @@ library(patchwork)
 # ==========================================
 # PATHS
 # ==========================================
-base   <- "~/Documents/projects/ISF/ISF_fede"
-dirOut <- file.path(base, "code", "paper_figures", "output")
+base_dir <- "~/Documents/projects/ISF/ISF_fede"
+dirOut <- file.path(base_dir, "code", "paper_figures", "output")
 
-pres_file <- file.path(base,
+pres_file <- file.path(base_dir,
   "code/WGCNA/module_preservation/res/module_preservation_plots/preservation_IF_ref.txt")
 
 # ==========================================

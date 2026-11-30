@@ -1,3 +1,10 @@
+# ==============================================================================
+# Script: find_driver_proteins.R
+# Description: Identifies driver proteins based on module membership and gene significance criteria
+# Input: WGCNA/code/project/ISF/dataset/{IF,SERUM}/Results/txtFile/geneInfo.txt
+# Output: WGCNA/code/project/ISF/dataset/{IF,SERUM}/Results/txtFile/driver_proteins_*.txt
+# ==============================================================================
+
 rm(list = ls())
 
 # ==========================================
@@ -11,10 +18,10 @@ gs_threshold <- 0.05          # p.GS.T2D significance threshold
 # ==========================================
 # PATHS
 # ==========================================
-base     <- "~/Documents/projects/ISF/ISF_fede"
-res_path <- file.path(base, "code/WGCNA/code/project/ISF/dataset",
+base_dir <- "~/Documents/projects/ISF/ISF_fede"
+res_path <- file.path(base_dir, "code/WGCNA/code/project/ISF/dataset",
                       dataset, "Results/txtFile/geneInfo.txt")
-out_dir  <- file.path(base, "code/WGCNA/code/project/ISF/dataset",
+out_dir  <- file.path(base_dir, "code/WGCNA/code/project/ISF/dataset",
                       dataset, "Results/txtFile")
 
 # ==========================================

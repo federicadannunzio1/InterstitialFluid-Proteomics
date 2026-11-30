@@ -1,3 +1,10 @@
+# ==============================================================================
+# Script: 4_module_PCA.R
+# Description: PCA on WGCNA module proteins, variance explained and group separation (Fig S2D)
+# Input: data/matrix/*_joint.txt, data/traits/Traits_*.txt, WGCNA geneInfo.txt files
+# Output: supplementary_analysis/output/4_module_PCA/fig4_module_PCA.pdf, fig4_PCA_variance_table.txt
+# ==============================================================================
+
 rm(list = ls())
 
 library(ggplot2)
@@ -7,9 +14,9 @@ library(patchwork)
 # PATHS
 # ==============================================================================
 
-base_path <- "~/Documents/projects/ISF/ISF_fede"
-wgcna_base <- file.path(base_path, "code", "WGCNA", "code", "project", "ISF", "dataset")
-out_dir <- file.path(base_path, "code", "supplementary_analysis", "output", "4_module_PCA")
+base_dir <- "~/Documents/projects/ISF/ISF_fede"
+wgcna_base <- file.path(base_dir, "code", "WGCNA", "code", "project", "ISF", "dataset")
+out_dir <- file.path(base_dir, "code", "supplementary_analysis", "output", "4_module_PCA")
 dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
 
 datasets <- c("IF", "SERUM")
@@ -21,7 +28,7 @@ datasets <- c("IF", "SERUM")
 load_dataset <- function(dataset) {
 
   # Expression matrix (proteins in rows, samples in columns)
-  mat_file <- file.path(base_path, "data", "matrix",
+  mat_file <- file.path(base_dir, "data", "matrix",
                         paste0(dataset, "_joint.txt"))
   mat <- read.table(mat_file, header = TRUE, sep = "\t",
                     row.names = 1, check.names = FALSE, quote = "\"")
@@ -30,7 +37,7 @@ load_dataset <- function(dataset) {
   mat_t <- as.data.frame(t(mat))
 
   # Traits
-  traits_file <- file.path(base_path, "data", "traits",
+  traits_file <- file.path(base_dir, "data", "traits",
                            paste0("Traits_", dataset, ".txt"))
   traits <- read.table(traits_file, header = TRUE, sep = "\t",
                        check.names = FALSE)
@@ -291,7 +298,7 @@ cat("\nFigure saved to:", file.path(out_dir, "fig4_module_PCA.pdf"), "\n")
 # 5. SESSION INFO
 # ==============================================================================
 
-sink(file.path(base_path, "code", "supplementary_analysis", "output", "session_info", "session_info_4_PCA.txt"))
+sink(file.path(base_dir, "code", "supplementary_analysis", "output", "session_info", "session_info_4_PCA.txt"))
 cat("ISF project — Module PCA analysis\n")
 cat("Generated:", format(Sys.time(), "%Y-%m-%d %H:%M:%S"), "\n\n")
 print(sessionInfo())

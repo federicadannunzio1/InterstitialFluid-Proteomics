@@ -1,3 +1,10 @@
+# ==============================================================================
+# Script: 1_deg_overview.R
+# Description: Generates Venn diagram and lollipop plot of DEG overlap between fluids
+# Input: code/DEGs/res/{IF,SERUM}/DEG_res/DEG.txt
+# Output: supplementary_analysis/output/1_DEG_overview/fig1a_venn_DEGs.pdf, fig1b_unique_DEGs_lollipop.pdf
+# ==============================================================================
+
 rm(list = ls())
 options(stringsAsFactors = FALSE)
 
@@ -9,9 +16,9 @@ library(patchwork)
 # ==========================================
 # PATHS
 # ==========================================
-path    <- "~/Documents/projects/ISF/ISF_fede"
-deg_dir <- file.path(path, "code", "DEGs", "res")
-dirOut  <- file.path(path, "code", "supplementary_analysis", "output", "1_DEG_overview")
+base_dir <- "~/Documents/projects/ISF/ISF_fede"
+deg_dir <- file.path(base_dir, "code", "DEGs", "res")
+dirOut  <- file.path(base_dir, "code", "supplementary_analysis", "output", "1_DEG_overview")
 dir.create(dirOut, recursive = TRUE, showWarnings = FALSE)
 
 # ==========================================

@@ -1,3 +1,10 @@
+# ==============================================================================
+# Script: 4_DEG_trait_correlations.R
+# Description: Computes correlations between differentially abundant proteins and clinical traits
+# Input: code/DEGs/res/{IF,SERUM}/DEG.txt, data/matrix/*_joint.txt, data/traits/Traits_*.txt
+# Output: code/DEGs/res/{IF,SERUM}/corrplot_*.pdf, table_*.txt, combined_corrplot.pdf
+# ==============================================================================
+
 rm(list = ls())
 
 library(corrplot)
@@ -6,18 +13,18 @@ library(RColorBrewer)
 # ─────────────────────────────────────────────────────────────────────────────
 # Paths
 # ─────────────────────────────────────────────────────────────────────────────
-base_path   <- "~/Documents/projects/ISF/ISF_fede"
-path_DEG_IF <- file.path(base_path, "code/DEGs/res/IF/DEG.txt")
-path_DEG_SE <- file.path(base_path, "code/DEGs/res/SERUM/DEG.txt")
+base_dir    <- "~/Documents/projects/ISF/ISF_fede"
+path_DEG_IF <- file.path(base_dir, "code/DEGs/res/IF/DEG.txt")
+path_DEG_SE <- file.path(base_dir, "code/DEGs/res/SERUM/DEG.txt")
 
-path_mat_IF <- file.path(base_path, "data/matrix/IF_joint.txt")
-path_mat_SE <- file.path(base_path, "data/matrix/SERUM_joint.txt")
+path_mat_IF <- file.path(base_dir, "data/matrix/IF_joint.txt")
+path_mat_SE <- file.path(base_dir, "data/matrix/SERUM_joint.txt")
 
-path_tr_IF  <- file.path(base_path, "data/traits/Traits_IF.txt")
-path_tr_SE  <- file.path(base_path, "data/traits/Traits_SERUM.txt")
+path_tr_IF  <- file.path(base_dir, "data/traits/Traits_IF.txt")
+path_tr_SE  <- file.path(base_dir, "data/traits/Traits_SERUM.txt")
 
-out_IF      <- file.path(base_path, "code/DEGs/res/IF")
-out_SE      <- file.path(base_path, "code/DEGs/res/SERUM")
+out_IF      <- file.path(base_dir, "code/DEGs/res/IF")
+out_SE      <- file.path(base_dir, "code/DEGs/res/SERUM")
 
 # ─────────────────────────────────────────────────────────────────────────────
 # Parameters
@@ -360,7 +367,7 @@ fig_combined <-
   plot_layout(guides = "collect") &
   theme(legend.position = "right")
 
-out_combined <- file.path(base_path, "code/DEGs/res")
+out_combined <- file.path(base_dir, "code/DEGs/res")
 ggsave(file.path(out_combined, "combined_corrplot.pdf"),
        plot = fig_combined, width = 14, height = 10)
 ggsave(file.path(out_combined, "combined_corrplot.png"),

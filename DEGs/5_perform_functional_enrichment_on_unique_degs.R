@@ -1,3 +1,10 @@
+# ==============================================================================
+# Script: 5_perform_functional_enrichment_on_unique_degs.R
+# Description: Functional enrichment (enrichR) on fluid-specific DEGs
+# Input: code/DEGs/res/{IF,SERUM}/DEG_res/DEG.txt
+# Output: code/DEGs/res/{IF,SERUM}/functional_enrichment_res/*.xlsx, *_plot.pdf
+# ==============================================================================
+
 rm(list = ls())
 
 library(enrichR)
@@ -7,6 +14,8 @@ library(xlsx)
 # ---------------------------------------------------------------
 # PARAMETRI GLOBALI
 # ---------------------------------------------------------------
+base_dir <- "~/Documents/projects/ISF/ISF_fede"
+
 pval_thr    <- 0.05
 # Qui puoi aggiungere tutti i DB che desideri (es. "KEGG_2021_Human", "WikiPathway_2021_Human")
 
@@ -14,8 +23,8 @@ dbs <- c("GO_Biological_Process_2025", "KEGG_2026", "GO_Molecular_Function_2025"
 #all_modules <- c("turquoise", "blue", "brown", "yellow", "green") # remember to add module green if I'm considering isf
 
 # Cartella di output
-dataset <- "IF" #"SERUM" 
-res_path <- paste0("~/Documents/projects/ISF/ISF_fede/code/DEGs/res/", dataset, "/functional_enrichment_res")
+dataset <- "IF" #"SERUM"
+res_path <- file.path(base_dir, "code/DEGs/res", dataset, "functional_enrichment_res")
 
 if (!dir.exists(res_path)) {
   dir.create(res_path)
@@ -29,7 +38,7 @@ setEnrichrSite("Enrichr")
 # ---------------------------------------------------------------
 # CARICAMENTO DATI
 # ---------------------------------------------------------------
-input_path <- paste0("~/Documents/projects/ISF/ISF_fede/code/DEGs/res/", dataset, "/DEG_res")
+input_path <- file.path(base_dir, "code/DEGs/res", dataset, "DEG_res")
 gene_file <- file.path(input_path, "DEG.txt")
 df <- read.delim(gene_file, header = TRUE, sep = "\t")
 

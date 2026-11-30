@@ -1,3 +1,10 @@
+# ==============================================================================
+# Script: fig2_architecture.R
+# Description: Generates Figure 2: network architecture and module overview
+# Input: WGCNA/code/project/ISF/dataset/{IF,SERUM}/Results/txtFile/geneInfo.txt
+# Output: paper_figures/output/fig2_architecture.pdf
+# ==============================================================================
+
 rm(list = ls())
 options(stringsAsFactors = FALSE)
 
@@ -8,17 +15,17 @@ library(patchwork)
 # ==========================================
 # PATHS
 # ==========================================
-base   <- "~/Documents/projects/ISF/ISF_fede"
-dirOut <- file.path(base, "code", "paper_figures", "output")
+base_dir <- "~/Documents/projects/ISF/ISF_fede"
+dirOut <- file.path(base_dir, "code", "paper_figures", "output")
 
 gi_IF <- read.table(
-  file.path(base, "code/WGCNA/code/project/ISF/dataset/IF/Results/txtFile/geneInfo.txt"),
+  file.path(base_dir, "code/WGCNA/code/project/ISF/dataset/IF/Results/txtFile/geneInfo.txt"),
   sep = "\t", header = TRUE, quote = "", check.names = FALSE, row.names = 1)
 rownames(gi_IF) <- gsub('"', '', rownames(gi_IF))
 gi_IF$fluid <- "IF"
 
 gi_SE <- read.table(
-  file.path(base, "code/WGCNA/code/project/ISF/dataset/SERUM/Results/txtFile/geneInfo.txt"),
+  file.path(base_dir, "code/WGCNA/code/project/ISF/dataset/SERUM/Results/txtFile/geneInfo.txt"),
   sep = "\t", header = TRUE, quote = "", check.names = FALSE, row.names = 1)
 rownames(gi_SE) <- gsub('"', '', rownames(gi_SE))
 gi_SE$fluid <- "SERUM"

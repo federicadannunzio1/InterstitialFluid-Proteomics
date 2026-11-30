@@ -1,3 +1,10 @@
+# ==============================================================================
+# Script: 2_turquoise_module_DEG_overlap.R
+# Description: Analyses overlap between IF turquoise module and DEGs
+# Input: WGCNA geneInfo.txt, code/DEGs/res/{IF,SERUM}/DEG.txt
+# Output: WGCNA/res/turquoise_module/turquoise_module_proteins.txt, kME plots, barplot
+# ==============================================================================
+
 rm(list = ls())
 options(stringsAsFactors = FALSE)
 
@@ -7,14 +14,14 @@ library(ggrepel)
 # ─────────────────────────────────────────────────────────────────────────────
 # Paths
 # ─────────────────────────────────────────────────────────────────────────────
-base_path <- "~/Documents/projects/ISF/ISF_fede"
+base_dir <- "~/Documents/projects/ISF/ISF_fede"
 
-path_geneInfo <- file.path(base_path, "code", "WGCNA", "code", "project",
+path_geneInfo <- file.path(base_dir, "code", "WGCNA", "code", "project",
                            "ISF", "dataset", "IF", "Results", "txtFile", "geneInfo.txt")
-path_deg_if   <- file.path(base_path, "code", "DEGs", "res", "IF", "DEG.txt")
-path_deg_se   <- file.path(base_path, "code", "DEGs", "res", "SERUM", "DEG.txt")
+path_deg_if   <- file.path(base_dir, "code", "DEGs", "res", "IF", "DEG.txt")
+path_deg_se   <- file.path(base_dir, "code", "DEGs", "res", "SERUM", "DEG.txt")
 
-out_dir <- file.path(base_path, "code", "WGCNA", "res", "turquoise_module")
+out_dir <- file.path(base_dir, "code", "WGCNA", "res", "turquoise_module")
 if (!dir.exists(out_dir)) dir.create(out_dir, recursive = TRUE)
 
 fdr_thr <- 0.05

@@ -1,3 +1,10 @@
+# ==============================================================================
+# Script: 2_compare_degs_IF_vs_SERUM.R
+# Description: Compares DEG lists between IF and serum, identifies shared and unique proteins
+# Input: code/DEGs/res/{IF,SERUM}/DEG.txt
+# Output: code/DEGs/common/venn_DEG_IF_vs_SERUM.pdf, summary and common DEG tables
+# ==============================================================================
+
 rm(list = ls())
 options(stringsAsFactors = FALSE)
 
@@ -6,9 +13,9 @@ library(ggvenn)
 # ==========================================
 # PATHS
 # ==========================================
-path   <- "~/Documents/projects/ISF/ISF_fede"
-dirRes <- file.path(path, "code", "DEGs", "res")
-dirOut <- file.path(path, "code", "DEGs", "common")
+base_dir <- "~/Documents/projects/ISF/ISF_fede"
+dirRes <- file.path(base_dir, "code", "DEGs", "res")
+dirOut <- file.path(base_dir, "code", "DEGs", "common")
 if (!dir.exists(dirOut)) dir.create(dirOut)
 
 fdr_thr <- 0.05  # soglia DEG

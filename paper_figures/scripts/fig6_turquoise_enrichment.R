@@ -1,3 +1,10 @@
+# ==============================================================================
+# Script: fig6_turquoise_enrichment.R
+# Description: Generates Figure 6: GO biological process enrichment for IF turquoise
+# Input: WGCNA/code/project/ISF/dataset/IF/Results/functional_enrichment/*.xlsx
+# Output: paper_figures/output/fig6_turquoise_enrichment.pdf, fig6_GOBP_only.pdf
+# ==============================================================================
+
 rm(list = ls())
 options(stringsAsFactors = FALSE)
 
@@ -9,10 +16,10 @@ library(patchwork)
 # ==========================================
 # PATHS
 # ==========================================
-base   <- "~/Documents/projects/ISF/ISF_fede"
-dirOut <- file.path(base, "code", "paper_figures", "output")
+base_dir <- "~/Documents/projects/ISF/ISF_fede"
+dirOut <- file.path(base_dir, "code", "paper_figures", "output")
 
-enr_dir <- file.path(base,
+enr_dir <- file.path(base_dir,
   "code/WGCNA/code/project/ISF/dataset/IF/Results/functional_enrichment")
 
 # ==========================================

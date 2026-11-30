@@ -1,3 +1,10 @@
+# ==============================================================================
+# Script: fig3_module_trait_heatmap.R
+# Description: Generates Figure 3: module-trait correlation heatmap (NOTE: this is the paper Figure 2C,D - module eigengene correlations)
+# Input: WGCNA/code/project/ISF/dataset/{IF,SERUM}/Results/txtFile/moduleTraitCor.txt, moduleTraitPvalue.txt
+# Output: paper_figures/output/fig3_module_trait_heatmap.pdf
+# ==============================================================================
+
 rm(list = ls())
 options(stringsAsFactors = FALSE)
 
@@ -8,11 +15,11 @@ library(grid)
 # ==========================================
 # PATHS
 # ==========================================
-base   <- "~/Documents/projects/ISF/ISF_fede"
-dirOut <- file.path(base, "code", "paper_figures", "output")
+base_dir <- "~/Documents/projects/ISF/ISF_fede"
+dirOut <- file.path(base_dir, "code", "paper_figures", "output")
 
-res_IF <- file.path(base, "code/WGCNA/code/project/ISF/dataset/IF/Results/txtFile")
-res_SE <- file.path(base, "code/WGCNA/code/project/ISF/dataset/SERUM/Results/txtFile")
+res_IF <- file.path(base_dir, "code/WGCNA/code/project/ISF/dataset/IF/Results/txtFile")
+res_SE <- file.path(base_dir, "code/WGCNA/code/project/ISF/dataset/SERUM/Results/txtFile")
 
 # ==========================================
 # LOAD
