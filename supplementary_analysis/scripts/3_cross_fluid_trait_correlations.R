@@ -10,7 +10,8 @@ library(RColorBrewer)
 # PATHS
 # ==========================================
 base    <- "~/Documents/projects/ISF/ISF_fede"
-dirOut  <- file.path(base, "code", "supplementary_analysis", "output")
+dirOut  <- file.path(base, "code", "supplementary_analysis", "output", "3_cross_fluid_correlations")
+dir.create(dirOut, recursive = TRUE, showWarnings = FALSE)
 deg_dir <- file.path(base, "code", "DEGs", "res")
 
 mat_IF <- read.delim(file.path(base, "data/matrix/IF_joint.txt"),
@@ -235,7 +236,7 @@ for (grp in c("T2D", "Control")) {
   h <- max(5, n_prots  * 0.30 + 3)
   w <- max(8, n_traits * 0.45 + 5)
 
-  tag <- paste0("fig6_cross_fluid_trait_cor_", grp)
+  tag <- paste0("fig3_cross_fluid_trait_cor_", grp)
   p   <- make_heatmap(df_sub,
     title = paste0("DEG \u2013 clinical trait correlations: IF vs SERUM (",
                    grp, " group)"))
@@ -246,3 +247,14 @@ for (grp in c("T2D", "Control")) {
 }
 
 message("\nDone. Output in: ", dirOut)
+
+# ── Session info ────────────────────────────────────────────────────────────
+local({
+  out <- file.path(base, "code", "supplementary_analysis", "output", "session_info", "session_info_6_trait_cor.txt")
+  sink(out)
+  cat("Script : 6_cross_fluid_trait_correlations.R\n")
+  cat("Run    :", format(Sys.time(), "%Y-%m-%d %H:%M:%S"), "\n\n")
+  print(sessionInfo())
+  sink()
+  message("Session info saved: ", out)
+})

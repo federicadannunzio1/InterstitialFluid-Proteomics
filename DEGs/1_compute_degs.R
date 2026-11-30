@@ -276,3 +276,14 @@ for (fluid in c("IF", "SERUM")) {
 }
 
 message("\nAll analyses complete.")
+
+# ── Session info ────────────────────────────────────────────────────────────
+local({
+  out <- "/Users/federicadannunzio/Documents/projects/ISF/ISF_fede/code/DEGs/res/session_info_1_compute_degs.txt"
+  sink(out)
+  cat("Script : 1_compute_degs.R\n")
+  cat("Run    :", format(Sys.time(), "%Y-%m-%d %H:%M:%S"), "\n\n")
+  print(sessionInfo())
+  sink()
+  message("Session info saved: ", out)
+})

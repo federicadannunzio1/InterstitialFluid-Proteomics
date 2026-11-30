@@ -58,3 +58,14 @@ write.table(drivers, out_file,
 
 message("\nSaved: ", out_file,
         "  (", nrow(drivers), " proteins)")
+
+# ── Session info ────────────────────────────────────────────────────────────
+local({
+  out <- "/Users/federicadannunzio/Documents/projects/ISF/ISF_fede/code/WGCNA/code/session_info_find_driver_proteins.txt"
+  sink(out)
+  cat("Script : find_driver_proteins.R\n")
+  cat("Run    :", format(Sys.time(), "%Y-%m-%d %H:%M:%S"), "\n\n")
+  print(sessionInfo())
+  sink()
+  message("Session info saved: ", out)
+})

@@ -11,8 +11,8 @@ library(patchwork)
 # ==========================================
 path    <- "~/Documents/projects/ISF/ISF_fede"
 deg_dir <- file.path(path, "code", "DEGs", "res")
-dirOut  <- file.path(path, "code", "supplementary_analysis", "output")
-dir.create(dirOut, showWarnings = FALSE)
+dirOut  <- file.path(path, "code", "supplementary_analysis", "output", "1_DEG_overview")
+dir.create(dirOut, recursive = TRUE, showWarnings = FALSE)
 
 # ==========================================
 # LOAD DEGs (already filtered FDR <= 0.05)

@@ -239,3 +239,14 @@ ggsave(file.path(out_dir, "preservation_combined.png"),
 
 message("\nAll output saved in: ", out_dir)
 message("Done.")
+
+# ── Session info ────────────────────────────────────────────────────────────
+local({
+  out <- "/Users/federicadannunzio/Documents/projects/ISF/ISF_fede/code/WGCNA/module_preservation/res/session_info_module_preservation.txt"
+  sink(out)
+  cat("Script : 1_module_preservation.R\n")
+  cat("Run    :", format(Sys.time(), "%Y-%m-%d %H:%M:%S"), "\n\n")
+  print(sessionInfo())
+  sink()
+  message("Session info saved: ", out)
+})

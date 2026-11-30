@@ -9,7 +9,8 @@ library(patchwork)
 # PATHS
 # ==========================================
 path    <- "~/Documents/projects/ISF/ISF_fede"
-dirOut  <- file.path(path, "code", "supplementary_analysis", "output")
+dirOut  <- file.path(path, "code", "supplementary_analysis", "output", "2_network_architecture")
+dir.create(dirOut, recursive = TRUE, showWarnings = FALSE)
 wgcna   <- file.path(path, "code", "WGCNA", "code", "project", "ISF", "dataset")
 deg_dir <- file.path(path, "code", "DEGs", "res")
 
@@ -175,22 +176,22 @@ p_deg <- ggplot(deg_counts, aes(x = fluid, y = n, fill = module)) +
 # ==========================================
 # SAVE
 # ==========================================
-ggsave(file.path(dirOut, "fig5a_kME_distribution_IF_vs_SERUM.pdf"),
+ggsave(file.path(dirOut, "fig2a_kME_distribution_IF_vs_SERUM.pdf"),
        p_kme, width = 10, height = 5)
-message("Saved: fig5a_kME_distribution_IF_vs_SERUM.pdf")
+message("Saved: fig2a_kME_distribution_IF_vs_SERUM.pdf")
 
-ggsave(file.path(dirOut, "fig5b_DEG_module_overlap.pdf"),
+ggsave(file.path(dirOut, "fig2b_DEG_module_overlap.pdf"),
        p_deg, width = 6, height = 5)
-message("Saved: fig5b_DEG_module_overlap.pdf")
+message("Saved: fig2b_DEG_module_overlap.pdf")
 
 p_full <- p_kme / p_deg +
   plot_annotation(
     title = "Network architecture: IF vs SERUM",
     theme = theme(plot.title = element_text(face = "bold", size = 14, hjust = 0.5))
   )
-ggsave(file.path(dirOut, "fig5_network_architecture.pdf"),
+ggsave(file.path(dirOut, "fig2_network_architecture.pdf"),
        p_full, width = 11, height = 10)
-message("Saved: fig5_network_architecture.pdf")
+message("Saved: fig2_network_architecture.pdf")
 
 # ==========================================
 # PRINT SUMMARY
@@ -207,3 +208,14 @@ for (fl in c("IF","SERUM")) {
                 as.character(sub$module[i]), sub$n[i], sub$pct[i]))
   }
 }
+
+# ── Session info ────────────────────────────────────────────────────────────
+local({
+  out <- file.path(path, "code", "supplementary_analysis", "output", "session_info", "session_info_5_architecture.txt")
+  sink(out)
+  cat("Script : 5_network_architecture_comparison.R\n")
+  cat("Run    :", format(Sys.time(), "%Y-%m-%d %H:%M:%S"), "\n\n")
+  print(sessionInfo())
+  sink()
+  message("Session info saved: ", out)
+})
