@@ -1,8 +1,8 @@
 # ==============================================================================
-# Script: 5_module_PPI_STRING.R
+# Script: 4_module_PPI_STRING.R
 # Description: STRING PPI enrichment for all modules with panel-corrected background (Fig S4)
 # Input: WGCNA geneInfo.txt files, data/matrix/*_joint.txt (for background proteins)
-# Output: supplementary_analysis/output/5_PPI_STRING/fig5_PPI_summary.pdf, fig5_PPI_enrichment_table.txt
+# Output: supplementary_analysis/output/4_PPI_STRING/fig4_PPI_summary.pdf, fig4_PPI_enrichment_table.txt
 # ==============================================================================
 
 rm(list = ls())
@@ -18,7 +18,7 @@ library(patchwork)
 
 base_dir <- "~/Documents/projects/ISF/ISF_fede"
 wgcna_base <- file.path(base_dir, "code", "WGCNA", "code", "project", "ISF", "dataset")
-out_dir <- file.path(base_dir, "code", "supplementary_analysis", "output", "5_PPI_STRING")
+out_dir <- file.path(base_dir, "code", "supplementary_analysis", "output", "4_PPI_STRING")
 dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
 
 datasets <- c("IF", "SERUM")
@@ -202,7 +202,7 @@ cat("\n=== PPI ENRICHMENT SUMMARY (with panel background) ===\n")
 print(summary_df, row.names = FALSE)
 
 write.table(summary_df,
-            file.path(out_dir, "fig5_PPI_enrichment_table.txt"),
+            file.path(out_dir, "fig4_PPI_enrichment_table.txt"),
             sep = "\t", quote = FALSE, row.names = FALSE)
 
 # ==============================================================================
@@ -277,16 +277,16 @@ fig9 <- p_ratio / p_edges +
     theme = theme(plot.title = element_text(face = "bold", size = 13))
   )
 
-ggsave(file.path(out_dir, "fig5_PPI_summary.pdf"),
+ggsave(file.path(out_dir, "fig4_PPI_summary.pdf"),
        fig9, width = 10, height = 9)
 
-cat("\nFigure saved to:", file.path(out_dir, "fig5_PPI_summary.pdf"), "\n")
+cat("\nFigure saved to:", file.path(out_dir, "fig4_PPI_summary.pdf"), "\n")
 
 # ==============================================================================
 # 7. SESSION INFO
 # ==============================================================================
 
-sink(file.path(base_dir, "code", "supplementary_analysis", "output", "session_info", "session_info_5_PPI.txt"))
+sink(file.path(base_dir, "code", "supplementary_analysis", "output", "session_info", "session_info_4_PPI.txt"))
 cat("ISF project — STRING PPI enrichment with panel background\n")
 cat("Generated:", format(Sys.time(), "%Y-%m-%d %H:%M:%S"), "\n")
 cat("STRING API version:", STRING_VERSION, "\n")

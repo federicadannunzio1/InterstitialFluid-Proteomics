@@ -39,15 +39,13 @@ This repository contains the R scripts used to analyse paired serum and IF Olink
 │
 └── supplementary_analysis/ # Supplementary figure and table scripts
     └── scripts/
-        ├── 1_deg_overview.R                    # DEG Venn diagram and lollipop
-        ├── 2_network_architecture_comparison.R # Fig S2A,B: kME, DEG-module overlap
-        ├── 3_cross_fluid_trait_correlations.R  # Fig S1: extended trait heatmaps
-        ├── 4_module_PCA.R                      # Fig S2D: module PCA
-        ├── 5_module_PPI_STRING.R               # Fig S4: STRING PPI enrichment
-        ├── 6a_driver_LDL_full_correlation.R    # Fig S5: driver-LDL correlations
-        ├── 6b_driver_LDL_heatmap_clean.R       # Fig S5: clean heatmap version
-        ├── 7_driver_interaction_tests.R        # Fig S6, Table S7: interaction + Steiger
-        └── 8_drug_sensitivity_analysis.R       # Drug sensitivity (statins, metformin, DPP-4i)
+        ├── 1_deg_overview.R                    # Differentially abundant proteins: Venn diagram and lollipop
+        ├── 2_network_architecture_comparison.R # Fig S2A,B: kME distributions, module-DEG overlap
+        ├── 3_cross_fluid_trait_correlations.R  # Fig S1: extended module-trait heatmaps
+        ├── 4_module_PPI_STRING.R               # Fig S4: STRING PPI enrichment (panel-corrected background)
+        ├── 5_driver_LDL_correlations.R         # Fig S5: driver protein–LDL trait correlations
+        ├── 6_driver_interaction_tests.R        # Fig S6, Table S7: interaction and Steiger tests
+        └── 7_drug_sensitivity_analysis.R       # Fig S7: drug sensitivity (statins, metformin, DPP-4i)
 ```
 
 ## Data requirements

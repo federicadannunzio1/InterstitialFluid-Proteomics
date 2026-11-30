@@ -1,8 +1,8 @@
 # ==============================================================================
-# Script: 8_drug_sensitivity_analysis.R
+# Script: 7_drug_sensitivity_analysis.R
 # Description: Drug sensitivity analysis: effect of statins, metformin and DPP-4i on key proteins
 # Input: data/matrix/IF_joint.txt, WGCNA geneInfo.txt, DEGs, data/samples_info_and_all_traits/*.xlsx
-# Output: supplementary_analysis/output/8_drug_sensitivity/fig8a_drug_sensitivity_diff_proteins.pdf, fig8b_drug_sensitivity_turquoise.pdf
+# Output: supplementary_analysis/output/7_drug_sensitivity/fig7a_drug_sensitivity_diff_proteins.pdf, fig7b_drug_sensitivity_turquoise.pdf
 # ==============================================================================
 
 rm(list = ls())
@@ -16,7 +16,7 @@ library(ggplot2)
 # ==============================================================================
 base_dir <- "~/Documents/projects/ISF/ISF_fede"
 dirOut <- file.path(base_dir, "code", "supplementary_analysis", "output",
-                    "8_drug_sensitivity")
+                    "7_drug_sensitivity")
 dir.create(dirOut, recursive = TRUE, showWarnings = FALSE)
 
 # ==============================================================================
@@ -25,7 +25,7 @@ dir.create(dirOut, recursive = TRUE, showWarnings = FALSE)
 mat_IF <- read.delim(file.path(base_dir,"data/matrix/IF_joint.txt"),
                      check.names = FALSE, row.names = 1)
 
-geneInfo_IF <- read.delim(file.path(base,
+geneInfo_IF <- read.delim(file.path(base_dir,
   "code/WGCNA/code/project/ISF/dataset/IF/Results/txtFile/geneInfo.txt"),
   check.names = FALSE, row.names = 1)
 geneInfo_IF$Gene <- gsub('"', '', rownames(geneInfo_IF))
@@ -154,7 +154,7 @@ p <- ggplot(results, aes(x = Diff, y = Protein)) +
     panel.grid.minor = element_blank()
   )
 
-pdf(file.path(dirOut, "fig8a_drug_sensitivity_diff_proteins.pdf"), width = 13, height = 7)
+pdf(file.path(dirOut, "fig7a_drug_sensitivity_diff_proteins.pdf"), width = 13, height = 7)
 print(p)
 dev.off()
 
@@ -241,7 +241,7 @@ p2 <- ggplot(results_turq, aes(x = Diff, y = Protein)) +
     panel.grid.minor = element_blank()
   )
 
-pdf(file.path(dirOut, "fig8b_drug_sensitivity_turquoise.pdf"), width = 13, height = 12)
+pdf(file.path(dirOut, "fig7b_drug_sensitivity_turquoise.pdf"), width = 13, height = 12)
 print(p2)
 dev.off()
 
@@ -252,4 +252,4 @@ cat("Done.\n")
 si_dir <- file.path(base_dir,"code/supplementary_analysis/output/session_info")
 dir.create(si_dir, recursive = TRUE, showWarnings = FALSE)
 writeLines(capture.output(sessionInfo()),
-           file.path(si_dir, "session_info_8_drug_sensitivity.txt"))
+           file.path(si_dir, "session_info_7_drug_sensitivity.txt"))

@@ -1,8 +1,8 @@
 # ==============================================================================
-# Script: 7_driver_interaction_tests.R
+# Script: 6_driver_interaction_tests.R
 # Description: Group x protein interaction tests and Steiger Z-test for fluid comparison (Fig S6, Table S7)
 # Input: data/matrix/*_joint.txt, data/traits/Traits_*.txt, data/samples_info_and_all_traits/*.xlsx
-# Output: supplementary_analysis/output/7_driver_interaction_tests/fig7_interaction_tests.pdf, result tables
+# Output: supplementary_analysis/output/6_driver_interaction_tests/fig6_interaction_tests.pdf, result tables
 # ==============================================================================
 
 rm(list = ls())
@@ -17,7 +17,7 @@ library(patchwork)
 # ==============================================================================
 base_dir <- "~/Documents/projects/ISF/ISF_fede"
 dirOut <- file.path(base_dir, "code", "supplementary_analysis", "output",
-                    "7_driver_interaction_tests")
+                    "6_driver_interaction_tests")
 dir.create(dirOut, recursive = TRUE, showWarnings = FALSE)
 
 # ==============================================================================
@@ -337,15 +337,15 @@ fig_fluid <- wrap_plots(plots_fluid, ncol = 4) +
 
 fig_combined <- fig_group / fig_fluid + plot_layout(heights = c(1, 1.3))
 
-ggsave(file.path(dirOut, "fig7_interaction_tests.pdf"),
+ggsave(file.path(dirOut, "fig6_interaction_tests.pdf"),
        fig_combined, width = 12, height = 16)
-cat("Saved: fig7_interaction_tests.pdf\n")
+cat("Saved: fig6_interaction_tests.pdf\n")
 
 # ==============================================================================
 # SESSION INFO
 # ==============================================================================
 sink(file.path(base_dir,"code", "supplementary_analysis", "output",
-               "session_info", "session_info_7_interaction.txt"))
+               "session_info", "session_info_6_interaction.txt"))
 cat("ISF project — Driver protein interaction tests\n")
 cat("Generated:", format(Sys.time(), "%Y-%m-%d %H:%M:%S"), "\n\n")
 print(sessionInfo())
